@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build && node scripts/standalone.mjs",
     "preview": "vite preview",
     "test": "tsx --test tests/*.test.ts",
-    "test:browser": "node tests/browser.mjs"
+    "test:browser": "node tests/browser.mjs",
+    "test:highscores": "npx --yes firebase-tools@14.27.0 emulators:exec --only firestore --project demo-hard-package \"node tests/highscores.mjs\""
   },
   "dependencies": {
     "@fontsource/lilita-one": "^5.2.0",

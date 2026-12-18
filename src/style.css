@@ -520,6 +520,70 @@ h2 {
   text-align: left;
   font-size: 0.94rem;
 }
+#modes,
+#saveScore {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0.8rem 0;
+}
+#modes button,
+#saveScore button {
+  background: #354c61;
+  border-radius: 0.72rem;
+  padding: 0.45rem 0.9rem;
+}
+#modes button[aria-pressed='true'],
+#saveScore button {
+  background: var(--gold);
+  color: var(--ink);
+}
+#saveScore input {
+  width: 12rem;
+  min-width: 0;
+  font: inherit;
+  /* iOS zooms the page when a smaller input gets focus. */
+  font-size: max(16px, 1rem);
+  user-select: text;
+  color: var(--ink);
+  background: var(--milk);
+  border: 0;
+  border-radius: 0.72rem;
+  padding: 0.45rem 0.8rem;
+}
+#saveScore [role='status'] {
+  flex-basis: 100%;
+}
+#saveScore [role='status']:empty {
+  display: none;
+}
+.board ol {
+  margin: 0.5rem auto;
+  padding: 0 0 0 2rem;
+  max-width: 22rem;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.board li {
+  padding: 0.14rem 0;
+}
+.board li span:first-child {
+  display: inline-block;
+  width: calc(100% - 5rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.board li span:last-child {
+  display: inline-block;
+  width: 5rem;
+  text-align: right;
+}
+.board .own {
+  color: var(--gold);
+}
 #dialog b {
   color: var(--mint);
 }

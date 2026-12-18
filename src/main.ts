@@ -17,6 +17,7 @@ import {
 import { describe, ribbonColor } from './options'
 import { cardList, writeCard, type WrittenCard } from './cards'
 import { el, initUI, tips, tools, toast, icon, modal, type Tool } from './ui'
+import { addResults, highscoresEnabled, showHighscores } from './highscores'
 
 initUI()
 const mobile = matchMedia('(any-pointer: coarse), (max-width: 900px), (max-height: 600px)')
@@ -419,6 +420,7 @@ function start(mode: Mode) {
   el('home').hidden = true
   el('hud').hidden = false
   el('pause').hidden = false
+  el('scores').hidden = true
   lastTime = performance.now()
   nextGift()
 }
@@ -437,6 +439,8 @@ function results() {
     () => start(round.mode),
     ['Change mode', home],
   )
+  if (highscoresEnabled && round.mode !== 'sandbox')
+    addResults(round.mode, round.total, round.delivered)
 }
 function deliveryCount() {
   return round.delivered + (round.delivered === 1 ? ' present delivered' : ' presents delivered')
@@ -448,6 +452,7 @@ function home() {
   el('home').hidden = false
   el('hud').hidden = true
   el('pause').hidden = true
+  el('scores').hidden = !highscoresEnabled
 }
 function pause(help = false, reset = false) {
   if (!el('modal').hidden || round.phase === 'results') return
@@ -489,6 +494,8 @@ el('sandbox').onclick = () => start('sandbox')
 el('easy').onclick = () => start('easy')
 el('extreme').onclick = () => start('extreme')
 el('pause').onclick = () => pause()
+el('scores').hidden = !highscoresEnabled
+el('scores').onclick = showHighscores
 el('help').onclick = () => pause(true)
 el('reset').onclick = () => {
   if (canPlay()) pause(false, true)
@@ -1086,7 +1093,7 @@ window.onkeydown = (e) => {
   if (e.repeat) return
   if (e.code === 'Escape') {
     if (!el('modal').hidden && document.getElementById('ink')) el('minor').click()
-    else if (!el('modal').hidden && round.phase === 'paused') el('confirm').click()
+    else if (!el('modal').hidden && ['paused', 'start'].includes(round.phase)) el('confirm').click()
     else if (round.phase !== 'start') pause()
   } else if (canPlay()) {
     keys.add(e.code)

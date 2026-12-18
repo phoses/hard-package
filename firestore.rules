@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Anyone can read the top scores and add one. Nobody can change or delete them.
+    match /highscores/{mode}/scores/{id} {
+      allow list: if mode in ['easy', 'extreme'] && request.query.limit <= 10;
+      allow create: if mode in ['easy', 'extreme'] && valid(request.resource.data);
+    }
+    function valid(d) {
+      return d.keys().hasOnly(['name', 'score', 'delivered', 'createdAt'])
+        && d.name is string && d.name.size() <= 16 && d.name.matches('\\S(.*\\S)?')
+        && d.delivered is int && d.delivered >= 1 && d.delivered <= 60
+        // Each gift earns 400 to 1,000 points. See config.weights in src/game.ts.
+        && d.score is int && d.score >= d.delivered * 400 && d.score <= d.delivered * 1000
+        && d.createdAt == request.time;
+    }
+  }
+}

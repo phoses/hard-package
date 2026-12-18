@@ -33,9 +33,17 @@ WASD rotates the entire package, even during a drag. Scroll to zoom, right-click
 
 The included track `decembers_quiet_pulse.mp3` loops during each shift and pauses with the game. Use the music note in the upper right to mute or unmute it.
 
+## Highscores
+
+Both Survival modes have an online top 10. After a shift with at least one delivery, enter a name to save your score. The trophy on the start screen opens the lists.
+
+Scores live in Cloud Firestore under `highscores/{easy|extreme}/scores`. The game calls its REST API from src/highscores.ts. The rules in firestore.rules let anyone read the top 10 and add a plausible score, but nobody can change or delete one. Scores come from the browser, so a determined player can still fake one. Delete unwanted entries in the Firebase console.
+
+Builds only show highscores when `VITE_FIREBASE_PROJECT_ID` is set. The deploy workflow sets it. For local builds, including the standalone file, add it to `.env.local`. The project ID is not secret.
+
 ## Deployment
 
-Every push to `main` runs the unit tests, builds the game and deploys it to Firebase Hosting. You can also start the workflow by hand from the Actions tab. It needs two GitHub Actions secrets in the repository:
+Every push to `main` runs the unit tests, builds the game and deploys it to Firebase Hosting along with the Firestore rules. The first deploy creates the Firestore database in the location set in firebase.json (`eur3`, Europe). The location can't be changed later. You can also start the workflow by hand from the Actions tab. It needs two GitHub Actions secrets in the repository:
 
 - `FIREBASE_PROJECT_ID` with the Firebase project ID.
 - `FIREBASE_TOKEN` with the token printed by `npx firebase-tools@14.27.0 login:ci`. Sign in with a Google account that can deploy to the project, and never commit the token.
@@ -43,6 +51,7 @@ Every push to `main` runs the unit tests, builds the game and deploys it to Fire
 ## Tests and tuning
 
 - `npm test` exercises gift selection, coverage, folding, cuts, tape, repairs, scoring and timing.
+- `npm run test:highscores` checks the Firestore rules and highscore screens against the local emulator. It needs Java.
 - After building, `node tests/mobile.mjs` checks touch input and phone layouts in headless Edge.
 - After building, `npm run test:browser` runs a full playthrough in headless Microsoft Edge, then smoke-tests the standalone file. Set the CHANNEL environment variable to chrome for installed Chrome. Screenshots go in test-results.
 - Tune game rules in src/game.ts. The paper solver in src/paper.ts is quasi-static. It relaxes a triangular mesh during interaction and saves its creases on release. Bending uses second-neighbor distances. The 10% stretch target is a soft limit. Sharp folds can intersect or exceed it locally. Surface coverage is sampled and seam strength is estimated from nearby taped overlaps.
