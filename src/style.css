@@ -289,6 +289,21 @@ i:nth-child(5) {
   font-size: 0.88em;
   letter-spacing: 0.13em;
 }
+#credits {
+  position: absolute;
+  bottom: 0.4rem;
+  left: 0;
+  right: 0;
+  font-size: max(10px, 0.75rem);
+  line-height: 1;
+  opacity: 0.8;
+  text-shadow: 0 1px 3px #201327;
+}
+@media (max-height: 660px) {
+  #credits {
+    bottom: 2px;
+  }
+}
 .corner {
   position: fixed;
   right: 1.4rem;
