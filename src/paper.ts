@@ -607,6 +607,7 @@ export class Wrap {
   loopColors: number[] = []
   bow = false
   card: number | null = null
+  writing = 0
   gaps: V[] = []
   cardDesign?: number
   constructor(
@@ -736,6 +737,7 @@ export class Wrap {
       loops: this.loops,
       bow: this.bow,
       card: this.card,
+      writing: this.writing,
       loose: this.loose(),
     }
   }

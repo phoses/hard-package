@@ -10,7 +10,7 @@ export const config = {
   shear: 0.00012,
   bend: 0.0008,
   tapeReach: 1.85,
-  weights: { delivery: 400, paper: 200, economy: 100, tape: 100, ribbon: 100, card: 100 },
+  weights: { delivery: 400, paper: 200, economy: 100, tape: 100, ribbon: 100, card: 40, writing: 60 },
 }
 export const clamp = (n: number, min = 0, max = 1) => Math.max(min, Math.min(max, n))
 export type Part = { center: V; half: V; color: number; ball: boolean }
@@ -226,7 +226,7 @@ const pools = {
   easy: gifts.filter((gift) => gift.level === 1),
   extreme: gifts.filter((gift) => gift.level > 1),
 }
-const names = ['Mia', 'Leo', 'Aino', 'Noah', 'Emil', 'Lily', 'Olli', 'Uma']
+export const names = ['Mia', 'Leo', 'Aino', 'Noah', 'Emil', 'Lily', 'Olli', 'Uma']
 function shuffle<T>(a: T[]) {
   const out = a.slice()
   for (let i = out.length - 1; i > 0; i--) {
@@ -244,6 +244,8 @@ export type Quality = {
   loops: V[]
   bow: boolean
   card: number | null
+  /** How clearly the card spells the recipient's name, from 0 to 1. */
+  writing: number
   loose: V[]
 }
 export function issues(q: Quality) {
@@ -269,7 +271,8 @@ export function score(q: Quality) {
             Math.max(0, q.tapeLengths.length - 4) * 0.08,
         ) +
       w.ribbon * (0.45 + 0.35 * cross + (q.bow ? 0.2 : 0)) +
-      w.card * (q.card ?? 0),
+      w.card * (q.card ?? 0) +
+      w.writing * q.writing,
   )
 }
 export type Phase = 'start' | 'playing' | 'checking' | 'delivery' | 'paused' | 'results'

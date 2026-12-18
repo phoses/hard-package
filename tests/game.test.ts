@@ -36,6 +36,7 @@ const perfect: Quality = {
   loops: [new V(1, 0, 0), new V(0, 0, 1)],
   bow: true,
   card: 1,
+  writing: 1,
   loose: [],
 }
 test('randomized rounds contain four unique gifts of increasing difficulty', () => {
@@ -60,6 +61,7 @@ test('quality scoring and minimum requirements', () => {
     { wrinkle: 0.1 },
     { areaRatio: 3 },
     { card: 0.66 },
+    { writing: 0.5 },
     { bow: false },
     { tapeLengths: [1.2] },
   ])

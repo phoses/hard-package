@@ -1,15 +1,16 @@
 import { cards } from './options'
+import { config, names } from './game'
+import { rateWriting, type Point } from './handwriting'
 import { el, modal } from './ui'
 
-type Point = { x: number; y: number }
-export type WrittenCard = { design: number; art: HTMLCanvasElement; strokes: Point[][] }
+export type WrittenCard = { design: number; art: HTMLCanvasElement; strokes: Point[][]; writing: number }
 function blank() {
   const c = document.createElement('canvas')
   c.width = 640
   c.height = 288
   return c
 }
-function paint(card: WrittenCard) {
+function paint(card: Omit<WrittenCard, 'writing'>) {
   const { design, art, strokes } = card
   const ctx = art.getContext('2d')!,
     { color, base } = cards[design]
@@ -110,18 +111,41 @@ export function writeCard(
   previous: WrittenCard | undefined,
   done: (card: WrittenCard) => void,
 ) {
-  const card: WrittenCard = { design, art: blank(), strokes: previous?.strokes.slice() ?? [] }
+  const card: WrittenCard = { design, art: blank(), strokes: previous?.strokes.slice() ?? [], writing: 0 }
   const { art, strokes } = card
   modal(
     'Write ' + name + '’s name',
-    '<div id="cardClock"></div><div id="pad"></div><div id="edits"><button id="undo">↶ Undo</button><button id="erase">Clear</button></div><p>Write on the card with your finger or mouse.</p>',
+    '<div id="cardClock"></div><div id="pad"></div><div id="edits"><button id="undo">↶ Undo</button><span id="rating" role="status"></span><button id="erase">Clear</button></div><p>Write on the card with your finger or mouse. Neat, correct letters earn more points.</p>',
     'Place card',
-    () => done(card),
+    () => {
+      rate()
+      done(card)
+    },
     ['Cancel', () => {}],
   )
   art.id = 'ink'
   art.setAttribute('aria-label', 'Write the name here')
   el('pad').append(art)
+  let timer = 0
+  const rate = () => {
+    clearTimeout(timer)
+    card.writing = rateWriting(strokes, name, names)
+    const rating = document.getElementById('rating')
+    if (!rating) return
+    const stars = [0.25, 0.55, 0.8].filter((level) => card.writing >= level).length
+    rating.textContent = strokes.length
+      ? '★'.repeat(stars) +
+        '☆'.repeat(3 - stars) +
+        ' +' +
+        Math.round(config.weights.writing * card.writing)
+      : ''
+    rating.title = ['Not readable yet', 'Readable', 'Neat', 'Beautiful'][stars]
+  }
+  // Rating takes a moment, so wait for a pause between strokes.
+  const rateSoon = () => {
+    clearTimeout(timer)
+    timer = window.setTimeout(rate, 200)
+  }
   const update = () => {
     paint(card)
     let length = 0,
@@ -143,10 +167,12 @@ export function writeCard(
   el('undo').onclick = () => {
     strokes.pop()
     update()
+    rateSoon()
   }
   el('erase').onclick = () => {
     strokes.length = 0
     update()
+    rateSoon()
   }
   let drawing: number | undefined
   const draw = (e: PointerEvent) => {
@@ -159,6 +185,7 @@ export function writeCard(
   }
   art.onpointerdown = (e) => {
     if (e.button !== 0 || drawing !== undefined) return
+    clearTimeout(timer)
     drawing = e.pointerId
     art.setPointerCapture(drawing)
     strokes.push([])
@@ -166,11 +193,15 @@ export function writeCard(
   }
   art.onpointermove = draw
   art.onpointerup = (e) => {
+    if (e.pointerId !== drawing) return
     draw(e)
     drawing = undefined
+    rateSoon()
   }
   art.onpointercancel = () => {
     drawing = undefined
+    rateSoon()
   }
   update()
+  rate()
 }

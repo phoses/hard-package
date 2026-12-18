@@ -548,7 +548,7 @@ function check(dt: number) {
               : (round.requests.find((item) => wrap.problem(item))?.kind ?? 'Card'),
       )
     } else {
-      toast('+' + score(quality) + ' points!')
+      toast('+' + score(quality) + ' points! Handwriting ' + Math.round(quality.writing * 100) + '%')
       round.phase = 'delivery'
       checking = 0
       update(false)
@@ -980,6 +980,7 @@ function finish(d: Drag) {
     placing = false
     attached = written
     wrap.cardDesign = attached.design
+    wrap.writing = attached.writing
     card = picked.clone()
     const n = card.clone().normalize()
     wrap.card = clamp(0.4 + 0.6 * Math.max(Math.abs(n.x), Math.abs(n.y), Math.abs(n.z)) ** 4)

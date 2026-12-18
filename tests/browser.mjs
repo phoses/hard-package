@@ -438,6 +438,7 @@ try {
       [0.78, 0.7],
       [0.81, 0.68],
     ])
+    await page.waitForFunction(() => document.getElementById('rating').textContent)
     await capture('handwriting')
     await click('confirm')
     await page.mouse.move(578, 378, { steps: 6 })

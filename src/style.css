@@ -103,7 +103,11 @@ section {
 #edits {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   color: var(--mint);
+}
+#rating {
+  color: var(--gold);
 }
 #cardClock {
   font: 1.45rem 'Lilita One';
