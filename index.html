@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Hard Package</title>
+  </head>
+  <body>
+    <audio id="music" src="/decembers_quiet_pulse.mp3" preload="auto" loop></audio>
+    <canvas aria-label="Gift wrapping workbench"></canvas>
+    <div id="shade"></div>
+    <section id="home">
+      <div id="lights"></div>
+      <div id="logo">
+        <h1>HARD<br /><span>PACKAGE</span></h1>
+        <i>✦</i><i>✦</i><i>✦</i><i>✦</i>
+      </div>
+      <div class="story">
+        The elves slacked off. Santa’s furious.<br />How many presents can you wrap for Santa?
+      </div>
+      <div id="launch">
+        <div>
+          <button class="action" id="sandbox"><span>▶</span> Sandbox</button>
+          <div class="caption">NO TIME LIMIT</div>
+        </div>
+        <div>
+          <button class="action" id="easy"><span>▶</span> Easy Survival</button>
+          <div class="caption">90 S · SIMPLE SHAPES</div>
+        </div>
+        <div>
+          <button class="action" id="extreme"><span>▶</span> Extreme Survival</button>
+          <div class="caption">90 S · EXTREME GIFTS</div>
+        </div>
+      </div>
+    </section>
+    <div class="corner">
+      <button id="sound" aria-label="Mute music" title="Mute music">♫</button>
+      <button id="help" aria-label="How to play">?</button
+      ><button id="pause" aria-label="Pause" hidden>Ⅱ</button>
+    </div>
+    <section id="hud" hidden>
+      <div id="order" class="panel">
+        <div class="eyebrow" id="number"></div>
+        <strong id="gift"></strong><small id="recipient"></small>
+        <div id="request"></div>
+      </div>
+      <div id="time" class="panel"></div>
+      <div id="score" class="panel"></div>
+      <div id="guide"></div>
+      <div id="rack" class="panel" hidden></div>
+      <div id="check" class="panel"></div>
+      <div id="tools"></div>
+      <div id="touch" class="panel">
+        <button id="turn" aria-pressed="false">Turn</button>
+        <button id="slide" aria-pressed="false">Move</button>
+        <button id="out" aria-label="Zoom out">−</button>
+        <button id="in" aria-label="Zoom in">+</button>
+        <button id="release">Cancel</button>
+      </div>
+      <div id="sendArea">
+        <button id="reset">↺ &nbsp; Rewrap</button
+        ><button class="action" id="send">Send to Santa <span>➜</span></button>
+      </div>
+      <div id="keys">
+        WASD or right drag &nbsp; Rotate &nbsp; • &nbsp; Middle drag &nbsp; Move &nbsp; • &nbsp; Wheel
+        &nbsp; Zoom &nbsp; • &nbsp; Right click &nbsp; Cancel
+      </div>
+    </section>
+    <div id="toast" role="status" hidden></div>
+    <div id="modal" hidden><div class="panel" id="dialog"></div></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
