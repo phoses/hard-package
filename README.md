@@ -33,6 +33,13 @@ WASD rotates the entire package, even during a drag. Scroll to zoom, right-click
 
 The included track `decembers_quiet_pulse.mp3` loops during each shift and pauses with the game. Use the music note in the upper right to mute or unmute it.
 
+## Deployment
+
+Every push to `main` runs the unit tests, builds the game and deploys it to Firebase Hosting. You can also start the workflow by hand from the Actions tab. It needs two GitHub Actions secrets in the repository:
+
+- `FIREBASE_PROJECT_ID` with the Firebase project ID.
+- `FIREBASE_TOKEN` with the token printed by `npx firebase-tools@14.27.0 login:ci`. Sign in with a Google account that can deploy to the project, and never commit the token.
+
 ## Tests and tuning
 
 - `npm test` exercises gift selection, coverage, folding, cuts, tape, repairs, scoring and timing.
