@@ -170,7 +170,8 @@ const windowZ = -3.72
 const sillFront = windowZ + 0.32 + 0.7 / 2
 function workshop(scene: T.Scene) {
   const table = -1.52
-  for (let i = -5; i < 8; i++) {
+  // Tall portrait screens see far past the front and above the window.
+  for (let i = -5; i < 36; i++) {
     box(scene, 0, table - 0.18, i + 0.65, 32, 0.35, 0.988, [0xbc6536, 0xc7723f, 0xb96034][(i + 6) % 3])
     for (let j = 0; j < 7; j++) {
       box(
@@ -185,8 +186,8 @@ function workshop(scene: T.Scene) {
       )
     }
   }
-  box(scene, 0, 1, -4.14, 32, 12, 0.3, 0x203345)
-  for (let i = -14; i <= 14; i++) box(scene, i, 1, -3.95, 0.965, 11, 0.16, i % 2 ? 0x224554 : 0x264857)
+  box(scene, 0, 10, -4.14, 32, 30, 0.3, 0x203345)
+  for (let i = -14; i <= 14; i++) box(scene, i, 10, -3.95, 0.965, 29, 0.16, i % 2 ? 0x224554 : 0x264857)
   box(scene, 0, -0.96, -3.75, 32, 0.36, 0.33, 0x6a3730)
   const win = group(scene, 0, 1.56, windowZ)
   box(win, 0, 0, 0, 7.86, 5.05, 0.26, 0x121f39)
@@ -273,7 +274,7 @@ function drawLoop(parent: T.Group, gift: Gift, mesh: V[], norm: V, color: number
 }
 export class Stage {
   scene = new T.Scene()
-  camera = new T.OrthographicCamera(-7, 7, 4, -4, 0.1, 80)
+  camera = new T.OrthographicCamera(-7, 7, 4, -4, -30, 80)
   renderer = new T.WebGLRenderer({ antialias: true, stencil: true, canvas: document.querySelector('canvas')! })
   sceneProps = workshop(this.scene)
   root = group(this.scene)

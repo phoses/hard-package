@@ -10,6 +10,11 @@ const result = read('dist/index.html')
     /src="(\/assets\/[^"]+\.mp3)"/,
     (_, path) => 'src="data:audio/mpeg;base64,' + readFileSync(asset(path)).toString('base64') + '"',
   )
+  .replace(
+    /href="(\/assets\/[^"]+\.svg)"/,
+    (_, path) =>
+      'href="data:image/svg+xml;base64,' + readFileSync(asset(path)).toString('base64') + '"',
+  )
   .replace(/<link rel="stylesheet"[^>]+href="([^"]+)"[^>]*>/, (_, path) => {
     const css = read(asset(path)).replace(
       /url\((\/assets\/[^)]+\.(woff2?))\)/g,
@@ -30,6 +35,7 @@ const result = read('dist/index.html')
 if (
   !result.includes('<style>') ||
   !result.includes('data:audio/mpeg;base64,') ||
+  !result.includes('data:image/svg+xml;base64,') ||
   !result.includes('<script type="module">') ||
   result.includes('src="/assets/')
 )
